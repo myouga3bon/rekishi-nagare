@@ -251,9 +251,9 @@ h1{font-size:clamp(18px,3.5vw,28px)}
 .figs .zm{display:block;width:100%;padding:0;border:2px solid var(--brown);border-radius:12px;overflow:hidden;background:#fff;cursor:zoom-in}
 .figs img{display:block;width:100%;height:auto}
 .figs figcaption{font:700 12.5px var(--display);text-align:center;margin-top:3px}
-.lb{position:fixed;inset:0;background:rgba(40,28,16,.75);z-index:50;display:grid;place-items:center;padding:20px;cursor:zoom-out}
-.lb[hidden]{display:none}
-.lb figure{margin:0;background:#fff;border-radius:14px;padding:10px;max-width:min(96vw,1000px)}
+.zlb{position:fixed;inset:0;background:rgba(40,28,16,.75);z-index:50;display:grid;place-items:center;padding:20px;cursor:zoom-out}
+.zlb[hidden]{display:none}
+.zlb figure{margin:0;background:#fff;border-radius:14px;padding:10px;max-width:min(96vw,1000px)}
 /* 図の光る場所（空欄・読み上げと連動） */
 .figs .fw{position:relative;display:block}
 .figs .hs{position:absolute;border-radius:7px;pointer-events:none;opacity:0;margin:-4px;padding:4px;box-sizing:content-box}
@@ -2364,7 +2364,7 @@ addEventListener('resize',eqB);if(document.fonts)document.fonts.ready.then(eqB);
 bx.addEventListener('click',ev=>{const l=ev.target.closest('li[data-to]');if(l)jump(l.dataset.to)});
 bx.addEventListener('keydown',ev=>{const l=ev.target.closest('li[data-to]');if(l&&(ev.key==='Enter'||ev.key===' ')){ev.preventDefault();jump(l.dataset.to)}});
 m.addEventListener('click',ev=>{const b=ev.target.closest('.sb');if(!b)return;close();b.closest('.ch').querySelectorAll('button.w.k').forEach(w=>w.classList.toggle('open',b.dataset.a==='show'))});
-const lb=document.createElement('div');lb.className='lb';lb.hidden=true;document.body.appendChild(lb);
+const lb=document.createElement('div');lb.className='zlb';lb.hidden=true;document.body.appendChild(lb);
 m.addEventListener('click',ev=>{const z=ev.target.closest('.zm');if(!z)return;lb.innerHTML=`<figure><img src="${z.dataset.src}" alt=""><figcaption>${z.dataset.cap}</figcaption></figure><button type="button" class="x" aria-label="とじる">×</button>`;lb.hidden=false});
 lb.addEventListener('click',()=>{lb.hidden=true});
 const FLASH=window.FLASH=b=>{if(!b||!b.dataset)return;const w=b.dataset.w,sc=b.closest('.ch')||document;
