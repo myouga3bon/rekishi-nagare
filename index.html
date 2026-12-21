@@ -7,7 +7,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.json">
 <title>歴史ストリーム</title>
-<meta name="claude:search" content="中学歴史を時代ごとに、大ストリーム・年表・あらすじ・ストリームと流れで理解する学習サイト。歴史マスタープリント対応。読み上げ音声つき。">
+<meta name="claude:search" content="中学歴史を時代ごとに、大ストリーム・大ストリーム図（年表）・ストリームまとめボックス・ストリームと流れボックスで理解する学習サイト。歴史マスタープリント対応。読み上げ音声つき。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -373,11 +373,12 @@ button.w.k.qzok{outline:3px solid #2ec46b!important;outline-offset:2px;border-ra
  <div class="how" id="how" role="dialog" aria-label="サイトのつかいかた" hidden><button type="button" class="x" id="howX" aria-label="とじる">×</button>
   <p class="hh">サイトのつかいかた</p>
   <ul>
+   <li>上から、<b>大ストリーム</b>（単元の大事な一文）→<b>大ストリーム図（年表）</b>→<b>ストリームまとめボックス</b>（6つの箱）。その下の左が<b>ストリーム1～6</b>、右が<b>流れボックス</b>と<b>流れクイズ</b>です。<br>スマホでは、まとめボックスの下の船を左右に動かすと、6つの箱が見られます。</li>
    <li><span class="u">緑の線</span>のことばをタッチすると、読みと意味が出ます。</li>
    <li><span class="k">水色の空欄</span>はマスプリの語句です。章ごとに番号が付いています。</li>
    <li>空欄を押すと、答え（ふりがな付き）が出ます。<br>もう一度押すと、意味が出ます。</li>
-   <li>流れの空欄の右の<span class="q">?</span>を押すと、ヒントが出ます。</li>
-   <li>流れの右下の「こたえ」で、その章の答えが全部出ます。<br>「消す」で空欄にもどります。</li>
+   <li>流れボックスの空欄の右の<span class="q">?</span>を押すと、ヒントが出ます。</li>
+   <li>流れボックスの右下の「こたえ」で、その章の答えが全部出ます。<br>「消す」で空欄にもどります。</li>
    <li>「答えを全部見せる」で、全部の答えが出ます。</li>
   </ul>
  </div>
@@ -391,7 +392,7 @@ button.w.k.qzok{outline:3px solid #2ec46b!important;outline-offset:2px;border-ra
  <section class="card big" id="big" hidden><h2 id="big-h"></h2></section>
  <div class="card tlw"><div class="tl" id="tl"></div></div>
  <section class="card sum" aria-labelledby="sum-h">
-  <h2 id="sum-h">あらすじ</h2>
+  <h2 id="sum-h">ストリームまとめボックス</h2>
   <p class="catch" id="catch"></p>
   <ol class="beats" id="beats"></ol>
  </section>
@@ -2438,7 +2439,7 @@ const drawLinks=()=>{const de=document.documentElement;links.setAttribute('width
 const render=e=>{E=e;window.E=e;G=e.G;close();
  document.title=e.name+'の流れ｜歴史ストリーム';
  nav.querySelectorAll('a').forEach(a=>a.setAttribute('aria-current',a.dataset.id===e.id?'page':'false'));
- $('#pill').textContent=e.name;$('#mpt').textContent='マスプリ：'+e.mp;$('#lead').textContent=e.lead+(e.big?'上の大ストリームで全体をつかみ、':'上のあらすじで全体をつかみ、')+'下で「ストリーム」と「流れ」を見くらべよう。';
+ $('#pill').textContent=e.name;$('#mpt').textContent='マスプリ：'+e.mp;$('#lead').textContent=e.lead+(e.big?'上の大ストリームで全体をつかみ、':'上のストリームまとめボックスで全体をつかみ、')+'下で「ストリーム」と「流れ」を見くらべよう。';
  // timeline
  const ev=e.ev,n=ev.length,nums=ev.every(x=>typeof x[0]==='number');
  const t0=nums?Math.min(...ev.map(x=>x[0])):0,t1=nums?Math.max(...ev.map(x=>x[0])):0;
@@ -2446,7 +2447,7 @@ const render=e=>{E=e;window.E=e;G=e.G;close();
  tl.className=e.ic?'tl ic':'tl';
  tl.innerHTML='<div class="bar"></div>'+ev.map((x,i)=>{const bi=e.beats.findIndex(b=>b[4]!=null&&b[4]==x[0]);const has=bi>=0&&e.ic;
   return `<button class="ev${i%2?' dn':''}${has?' bi':''}" style="left:${pos(x,i)}%${has?`;--c:var(--${COLS[bi%6]})`:''}" data-y="${esc(x[0])}" data-to="c${x[2]}"><span class="y">${esc(x[0])}${typeof x[0]==='number'?'年':''}</span><span class="lb">${esc(x[1])}</span>${has?`<span class="dot ic"><span class="n">${bi+1}</span>${ico(e.ic[bi])}</span>`:'<span class="dot"></span>'}</button>`}).join('');
- $('#catch').textContent='';document.body.classList.toggle('trial',!!e.big);const bg=$('#big');bg.hidden=!e.big;$('.card.sum').classList.toggle('bm',!!e.big);$('#sum-h').hidden=!!e.big;if(e.big){$('#big-h').innerHTML=`大ストリーム<span class="cq">『${esc(e.catch)}』</span>`;$('#sum-h').innerHTML=''}else $('#sum-h').innerHTML=`あらすじ<span class="cq">『${esc(e.catch)}』</span>`;
+ $('#catch').textContent='';document.body.classList.toggle('trial',!!e.big);const bg=$('#big');bg.hidden=!e.big;$('.card.sum').classList.toggle('bm',!!e.big);$('#sum-h').hidden=!!e.big;if(e.big){$('#big-h').innerHTML=`大ストリーム<span class="cq">『${esc(e.catch)}』</span>`;$('#sum-h').innerHTML=''}else $('#sum-h').innerHTML=`ストリームまとめボックス<span class="cq">『${esc(e.catch)}』</span>`;
  $('#beats').innerHTML=e.beats.map((b,i)=>`<li style="--i:${i};--c:var(--${COLS[i%6]})" data-to="c${b[3]}" tabindex="0" role="link" aria-label="ストリーム${b[3]}へ"${b[4]!=null?` data-y="${esc(b[4])}"`:''}><span class="n">${i+1}</span>${b[0]?`<span class=yy>${esc(b[0])}</span>`:''}<strong>${esc(b[1])}</strong><span class="tx">${RB(b[2])}</span></li>`).join('');
  const flow=f=>'<ol>'+f.map((x,i)=>typeof x==='string'?`<div class="ar" aria-hidden="true">${esc(x.replace(/\[\[(.+?)\]\]/g,'$1'))}</div>`:`<li class="${i===f.length-1&&f===e.ch[e.ch.length-1].fl?'end':''}">${x[0]?`<span class="y">${esc(x[0])}</span>`:''}${R(x[1])}</li>`).join('')+'</ol>';
  m.innerHTML=e.ch.map((c,i)=>`<section class="ch" id="c${i+1}" style="--c:var(--${COLS[i%6]})">
