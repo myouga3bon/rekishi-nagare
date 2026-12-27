@@ -321,7 +321,7 @@ body.wmode .ttl,body.wmode #lead,body.wmode #big,body.wmode .tlw,body.wmode .sum
 .wmr li{position:relative;min-width:0}
 .wmr li a{display:block;text-decoration:none;color:inherit;text-align:center;padding:16px 2px 2px}
 .wmr li::before{content:"";position:absolute;left:0;right:0;top:9px;height:5px;background:var(--c)}
-.wmr li:first-child::before{left:50%}.wmr li:last-child::before{right:50%}
+.wmr li:first-child::before{left:50%}.wmr li.z::before{right:50%}
 .wmr li i{position:absolute;left:50%;top:3px;width:17px;height:17px;margin-left:-8.5px;border-radius:50%;background:#fff;border:3.5px solid var(--c);box-sizing:border-box}
 .wmr li span{display:block;font:700 12px/1.35 var(--display);margin-top:6px}
 .wmr li a:hover span,.wmr li a:focus span{color:#d6453d;text-decoration:underline}
@@ -348,6 +348,24 @@ body.wmode .ttl,body.wmode #lead,body.wmode #big,body.wmode .tlw,body.wmode .sum
 @media(max-width:600px){.pn{gap:5px}.pn a.pv,.pn a.nx{font-size:13px;padding:6px 10px}.pn .topb{font-size:12px;padding:4px 8px}}
 .pn{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}.pn a{white-space:nowrap}.pn .pv,.pn .nx{max-width:100%;overflow:hidden;text-overflow:ellipsis}
 @media(max-width:600px){.pn a.pv,.pn a.nx{font-size:12px;padding:6px 8px}.pn .topb{font-size:11.5px;padding:4px 7px}}
+/* 全体マップのマンガボタン（2026-12-28 みや）：時代名の下に小さく */
+.wml{flex:0 0 96px;min-width:0}.wml .wme{display:block}
+.mgs{display:flex;flex-wrap:wrap;justify-content:center;gap:3px 2px;margin-top:4px}
+.mg{flex:none;letter-spacing:-.04em;padding:0 5px;border:1.5px solid var(--c);border-radius:999px;background:#fff;color:#5e4329;font:700 10px/1.6 var(--display);text-decoration:none;white-space:nowrap}
+.mg:hover,.mg:focus-visible{background:#ffe9b8}
+@media (max-width:700px){.wml{flex:none;width:100%;display:flex;align-items:center;gap:4px}.wml .wme{display:flex;padding:3px 6px}.mgs{margin:0;gap:3px;flex-wrap:nowrap}.mg{padding:4px;font-size:11px}}
+/* 駅の下のマンガボタン：またぐ駅の数だけ長い */
+.wmr li.st{grid-area:1/var(--p)}
+.wmr li.mgl{align-self:start;padding:2px 5px 1px}.wmr li.mgl::before{display:none}
+.wmr li.mgl .mg{display:block;padding:1px 4px;border:0;background:color-mix(in srgb,var(--c) 28%,#fff);text-align:center}
+.wmr li.mgl .mg:hover,.wmr li.mgl .mg:focus-visible{background:color-mix(in srgb,var(--c) 45%,#fff);text-decoration:none}
+.wmr li.n4{display:none}
+@media (max-width:700px){.wmr li.st{grid-area:var(--r)/var(--k)}.wmr li.n8{display:none}.wmr li.n4{display:block;padding:2px 2px 6px}.wmr li.mgl .mg{padding:3px 2px}}
+/* 「マンガ」の字も時代の色（読めるように少し濃く） */
+.wmr .mg,.wmr .mg:hover,.wmr .mg:focus-visible{color:color-mix(in srgb,var(--c) 62%,#000);font-weight:700}
+/* 右のマンガボタンの高さを2割へらす */
+.wmr li.mgl .mg{height:var(--mh,14.4px);line-height:var(--mh,14.4px);padding-top:0;padding-bottom:0;box-sizing:border-box}
+@media (max-width:700px){.wmr li.mgl{--mh:19px}}
 .fh .qzs{margin-left:8px;font:700 13px "Zen Maru Gothic",sans-serif;color:#fff;background:#ff6a2b;border:2px solid #5e4329;border-radius:999px;padding:2px 12px;cursor:pointer;vertical-align:middle;box-shadow:0 2px 0 #5e4329}
 .fh .qzs:active{transform:translateY(2px);box-shadow:none}
 .fl.qzbox{box-shadow:0 0 0 3px #ff6a2b,0 3px 0 #5e4329}
@@ -2548,10 +2566,26 @@ document.fonts&&document.fonts.ready.then(drawLinks);
 // 全体マップ（ページとして出す）
 const WMG=[['原始・古代',['bunmei','jomon','yayoi','asuka','nara','heian']],['中世',['kamakura','muromachi','sengoku']],['近世',['edo1','edo2','edo3']],['近代',['meiji1','meiji2','taisho','showa1','showa2']],['現代',['showa3','heisei']]];
 const WMC=['#6fbf8c','#e0b93f','#e39a5a','#6fa9dc','#a58ad6','#e0828f'];
+// 時代 → 「マンガで学ぶ 日本の歴史」の単元（2026-12-28 みや）。MANGA＝マンガサイトの住所。空の間はボタンを出さない
+const MANGA='https://inasato-apps.pages.dev/rekishi-manga/';
+// MGO＝マンガサイトでいま開ける単元（空＝全部）。ここにない単元のボタンは出さない
+const MGO='m';
+const MGN={a1:'古代文明',a2:'飛鳥時代',a3:'奈良時代',h:'平安時代',k:'鎌倉時代',m:'室町時代',c1:'大航海時代',c2:'信長・秀吉',c3:'江戸幕府',c4:'元禄・享保',c5:'寛政・天保',d1:'革命と世界',d2:'開国・維新',d3:'文明開化',d4:'日清・日露',e1:'第一次大戦',e2:'大正時代',e3:'世界恐慌',e4:'第二次大戦',f1:'民主化',f2:'経済成長',f3:'現代の世界'};
+// 駅（章）ごとに合うマンガの単元。+＝2つの単元にまたがる駅、-＝合うマンガなし
+const MGC={bunmei:'a1 a1 a1 a1 a1 -',jomon:'a1 a1 a1',yayoi:'a1 a1 a1 a1 a1',asuka:'a2 a2 a2 a2 a2',nara:'a3 a3 a3 a3 a3 a3 h',heian:'h h h h h h h c1',kamakura:'k k k k k k k k',muromachi:'k+m m m m m m m',sengoku:'c1 c1 m c1 c2 c2 c2',edo1:'c3 c3 c3 c3 c4 c4',edo2:'c4 c5 c5 c5 c5 d1',edo3:'c5 d1 c5 d2 d2 d2 d2 d1',meiji1:'d2 d2 d2+d3 d2 d3 d3',meiji2:'d3 d4 d4 d4 d3 d4',taisho:'e1 e1 e1 e1 e2 e2',showa1:'e3 e3 e3 e3 e3',showa2:'e3 e4 e4 e4 e4 e4',showa3:'f1 f1+f2 f2 f2 f2+f3',heisei:'f3 f3 f3 f3 f3'};
+const mgc=id=>MGC[id].split(' ').map(x=>x==='-'?[]:x.split('+').filter(u=>!MGO||MGO.split(' ').includes(u)));
+const mgu=id=>[...new Set(mgc(id).flat())];// 出てくる順＝マンガ1・2・3
+const mga=(id,u,cls,st)=>{const a=mgu(id);return `<a class="mg ${cls}"${st?` style="${st}"`:''} href="${MANGA}#${u}"${MANGA.startsWith('https://claude.ai')?' target="_blank" rel="noopener"':''} title="${MGN[u]}" aria-label="マンガ「${MGN[u]}」をひらく">マンガ${a.length>1?a.indexOf(u)+1:''}</a>`};
+const mgb=id=>MANGA&&mgu(id).length?`<div class="mgs">${mgu(id).map(u=>mga(id,u,'')).join('')}</div>`:'';
+// 駅の下のボタン：同じマンガがつづく駅はまたいで長くする。n＝1段の駅の数（パソコン8・スマホ4）、重なるときは段を分ける
+const mgl=(id,n)=>{if(!MANGA)return'';const c=mgc(id),o=[];
+ for(const u of mgu(id))for(let i=0;i<c.length;i++)if(c[i].includes(u)){let k=i;while(k+1<c.length&&(k+1)%n&&c[k+1].includes(u))k++;o.push({u,i,k});i=k}
+ o.sort((a,b)=>a.i-b.i||a.k-b.k);const L=[];
+ return o.map(b=>{const r=b.i/n|0,l=L[r]=L[r]||[];let z=l.findIndex(e=>e<b.i);if(z<0)z=l.length;l[z]=b.k;return `<li class="mgl n${n}" style="grid-area:${r*3+2+z}/${b.i%n+1}/auto/${b.k%n+2}">${mga(id,b.u,'')}</li>`}).join('')};
 const wmp=$('#wmp');let wmDone=false;
 const buildMap=()=>{if(wmDone)return;wmDone=true;let k=0;
- wmp.innerHTML=`<h1 class="wmh">中学歴史　全体マップ</h1><p class="wms">時代ごとの線に、ストリームが順にならんでいます。ことばを押すと、その場所へとびます。</p>`+WMG.map(([g,ids])=>`<section class="wmg"><h2>${g}</h2>${ids.map(id=>{const e=ERAS.find(x=>x.id===id);if(!e)return'';const c=WMC[k++%WMC.length];
-  return `<div class="wmr" style="--c:${c}"><a class="wme" href="#${e.id}"><b>${esc(e.short||e.name)}</b><small>${esc(e.mpTag||'')}</small></a><ol>${e.ch.map((x,i)=>`<li><a href="#${e.id}/${i+1}"><i></i><span>${esc(x.t)}</span><small>${esc(e.mpTag||'')}</small></a></li>`).join('')}</ol></div>`}).join('')}</section>`).join('')};
+ wmp.innerHTML=`<h1 class="wmh">中学歴史　全体マップ</h1><p class="wms">時代ごとの線に、ストリームが順にならんでいます。ことばを押すと、その場所へとびます。${MANGA?'「マンガ」を押すと、その時代のマンガがひらきます。':''}</p>`+WMG.map(([g,ids])=>`<section class="wmg"><h2>${g}</h2>${ids.map(id=>{const e=ERAS.find(x=>x.id===id);if(!e)return'';const c=WMC[k++%WMC.length];
+  return `<div class="wmr" style="--c:${c}"><div class="wml"><a class="wme" href="#${e.id}"><b>${esc(e.short||e.name)}</b><small>${esc(e.mpTag||'')}</small></a>${mgb(e.id)}</div><ol>${e.ch.map((x,i)=>`<li class="st${i===e.ch.length-1?' z':''}" style="--r:${(i/4|0)*3+1};--k:${i%4+1};--p:${i+1}"><a href="#${e.id}/${i+1}"><i></i><span>${esc(x.t)}</span><small>${esc(e.mpTag||'')}</small></a></li>`).join('')}${mgl(e.id,8)}${mgl(e.id,4)}</ol></div>`}).join('')}</section>`).join('')};
 const route=()=>{const [id,ci]=location.hash.slice(1).split('/');
  if(id==='map'){buildMap();document.body.classList.add('wmode');wmp.hidden=false;nav.querySelectorAll('a').forEach(a=>a.setAttribute('aria-current',a.dataset.id==='map'?'page':'false'));if(window.ZF)ZF.hide();scrollTo(0,0);return}
  const was=document.body.classList.contains('wmode');document.body.classList.remove('wmode');wmp.hidden=true;
